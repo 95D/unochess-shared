@@ -1,7 +1,9 @@
 {
     "name": "UnoChessShared.BattleDomain",
     "rootNamespace": "UnoChessShared.BattleDomain",
-    "references": [],
+    "references": [
+        "UnoChessShared.Utility"
+    ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

@@ -16,6 +16,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Utility\UnoChessShared.Utility.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
     <InternalsVisibleTo Include="UnoChessShared.BattleDomain.Tests" />
   </ItemGroup>
 </Project>
