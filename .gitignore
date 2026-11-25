@@ -1,0 +1,93 @@
+# Based on UnoChessClient/.gitignore
+# (https://www.toptal.com/developers/gitignore/api/macos,unity,windows,linux,csharp,visualstudiocode),
+# trimmed for a UPM package + dotnet solution.
+#
+# Not ignored on purpose (the client ignores them):
+#   *.csproj, *.sln  - the dotnet build and test projects are committed here
+#   *~               - BattleDomain/Tests~ is the test project folder
+
+### .NET ###
+# Build output (ArtifactsPath in Directory.Build.props)
+.artifacts/
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Ll]og/
+[Ll]ogs/
+*.binlog
+*.nupkg
+*.snupkg
+project.lock.json
+project.fragment.lock.json
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.userprefs
+*.sln.docstates
+
+# Test and coverage results
+[Tt]est[Rr]esult*/
+TestResult.xml
+nunit-*.xml
+*.VisualState.xml
+coverage*.json
+coverage*.xml
+coverage*.info
+*.coverage
+*.coveragexml
+
+# Misc tool output
+*.pdb
+*.tmp
+*.log
+*.[Cc]ache
+!?*.[Cc]ache/
+
+### Visual Studio / Rider / VS Code ###
+.vs/
+.vshistory/
+.localhistory/
+.idea/
+*.sln.iml
+*.DotSettings.user
+_ReSharper*/
+.vscode/
+.history/
+*.code-workspace
+
+### Unity ###
+# The repo root must stay a package, never a Unity project.
+/[Ll]ibrary/
+/[Tt]emp/
+/[Uu]ser[Ss]ettings/
+/[Aa]ssets/
+/[Pp]ackages/
+/[Pp]roject[Ss]ettings/
+*.slnx
+*.unitypackage
+
+### Windows ###
+Thumbs.db
+ehthumbs.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.lnk
+*.stackdump
+
+### macOS ###
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+### Linux ###
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
