@@ -152,7 +152,7 @@ namespace UnoChessShared.BattleDomain.Model
         }
 
         /// <summary>
-        /// Compares every field by content; NextPieceId counts too, so a board that undid a summon differs from the board before it.
+        /// NextPieceId counts too, so a board that undid a summon differs from the board before it.
         /// </summary>
         public bool Equals(BoardState other) =>
             other != null
