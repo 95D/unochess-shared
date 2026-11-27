@@ -21,5 +21,6 @@
 
   <ItemGroup>
     <InternalsVisibleTo Include="UnoChessShared.BattleDomain.Tests" />
+    <InternalsVisibleTo Include="DynamicProxyGenAssembly2" />
   </ItemGroup>
 </Project>
