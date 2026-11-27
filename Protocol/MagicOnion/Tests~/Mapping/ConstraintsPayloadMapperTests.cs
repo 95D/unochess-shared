@@ -1,3 +1,4 @@
+using System;
 using System.IO;
 using NUnit.Framework;
 using UnoChessShared.BattleDomain.Spec;
@@ -44,6 +45,20 @@ namespace UnoChessShared.Protocol.Tests.Mapping
             payload.HomeRanks = homeRanks;
 
             Assert.Throws<InvalidDataException>(() => ConstraintsPayloadMapper.ToDomain(payload));
+        }
+
+        [Test]
+        [Category(TestCategory.Exception)]
+        public void ToWire_Null_Throws()
+        {
+            Assert.Throws<ArgumentNullException>(() => ConstraintsPayloadMapper.ToWire(null));
+        }
+
+        [Test]
+        [Category(TestCategory.Exception)]
+        public void ToDomain_Null_Throws()
+        {
+            Assert.Throws<ArgumentNullException>(() => ConstraintsPayloadMapper.ToDomain(null));
         }
     }
 }

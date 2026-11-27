@@ -36,5 +36,11 @@ namespace UnoChessShared.Protocol.Tests.Mapping
 
             Assert.That(overrides, Is.EqualTo(new RuleOverrides()));
         }
+
+        [Test]
+        public void ToDomain_Null_IsTheBaseRules()
+        {
+            Assert.That(CustomRulesPayloadMapper.ToDomain(null), Is.Null);
+        }
     }
 }
