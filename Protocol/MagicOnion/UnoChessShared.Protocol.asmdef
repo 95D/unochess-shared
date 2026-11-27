@@ -1,0 +1,16 @@
+{
+    "name": "UnoChessShared.Protocol",
+    "rootNamespace": "UnoChessShared.Protocol",
+    "references": [
+        "UnoChessShared.BattleDomain"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": true
+}

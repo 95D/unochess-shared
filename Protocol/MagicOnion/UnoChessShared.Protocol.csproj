@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <RootNamespace>UnoChessShared.Protocol</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MessagePack" Version="$(MessagePackVersion)" />
+    <PackageReference Include="MagicOnion.Abstractions" Version="$(MagicOnionVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\BattleDomain\UnoChessShared.BattleDomain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="Tests~/**" />
+    <None Remove="Tests~/**" />
+    <None Remove="**/*.meta" />
+    <None Remove="*.asmdef" />
+  </ItemGroup>
+</Project>
