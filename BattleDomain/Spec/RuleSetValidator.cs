@@ -8,7 +8,7 @@ using UnoChessShared.BattleDomain.Model;
 namespace UnoChessShared.BattleDomain.Spec
 {
     /// <summary>
-    /// A rule data validator that keeps invalid rules from running; BattleEngine.Start runs it before creating an engine.
+    /// A rule data validator that keeps invalid rules from running; BattleEngine.Create runs it before creating an engine.
     /// </summary>
     public static class RuleSetValidator
     {
