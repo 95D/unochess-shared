@@ -11,6 +11,17 @@ namespace UnoChessShared.BattleDomain.Model
         public const int MinNumberValue = 0;
         public const int MaxNumberValue = 9;
 
+        public static Card CreateNumber(int value, int id = 0) =>
+            new Card(id, CardKind.Number, value);
+
+        public static Card CreateDraw2(int id = 0) => new Card(id, CardKind.Draw2, 0);
+
+        public static Card CreateWild(int id = 0) => new Card(id, CardKind.Wild, 0);
+
+        public static Card CreateSkip(int id = 0) => new Card(id, CardKind.Skip, 0);
+
+        public static Card CreateReverse(int id = 0) => new Card(id, CardKind.Reverse, 0);
+
         public override string ToString() =>
             Kind switch
             {
