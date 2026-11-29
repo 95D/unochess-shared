@@ -34,12 +34,12 @@ namespace UnoChessShared.Protocol.Hubs.ParkHub
 
         /// <summary>
         /// The caller's in-progress match, or null if none.
-        /// For recovering a missed OnMatchFound push (e.g. while in the background); call right after reconnecting.
+        /// For recovering a missed <see cref="IParkHubReceiver.OnMatchFound"/> push (e.g. while in the background); call right after reconnecting.
         /// </summary>
         Task<MatchInfoPayload> GetActiveMatchAsync();
 
         /// <summary>
-        /// Changes the caller's avatar character. Saved on the server so it persists across logins, and broadcast to other players in the park.
+        /// Changes the caller's avatar character. Saved on the server so it persists across sessions, and broadcast to other players in the park.
         /// </summary>
         Task<CommandResultPayload> SetCharacterAsync(string characterId);
     }
