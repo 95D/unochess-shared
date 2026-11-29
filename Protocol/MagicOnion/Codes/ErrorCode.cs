@@ -15,8 +15,12 @@ namespace UnoChessShared.Protocol.Codes
         UpdateRequired = 1003,
 
         // 2000 ~ 2999: Account
-        InvalidGuestSecret = 2000,
+        InvalidIdToken = 2000,
         InvalidNickname = 2001,
+        InvalidRefreshToken = 2002,
+        RefreshTokenReused = 2003,
+        AccountNotFound = 2004,
+        IdentityAlreadyLinked = 2005,
 
         // 3000 ~ 3999: Park
         NotInPark = 3000,
