@@ -1,30 +1,53 @@
 using MagicOnion;
+using UnoChessShared.Protocol.Codes;
 using UnoChessShared.Protocol.Payloads.Account;
 using UnoChessShared.Protocol.Payloads.Common;
 
 namespace UnoChessShared.Protocol.Services
 {
     /// <summary>
-    /// A unary service for guest accounts, where logins prove identity with the guest secret and other calls with the access token
-    /// (the public playerId is never a credential).
+    /// A unary service that registers accounts and manages their sign-in sessions.
     /// </summary>
     public interface IAccountService : IService<IAccountService>
     {
         /// <summary>
-        /// Anonymous. Creates a guest account and returns its guest secret together with the first session.
-        /// sharedVersion is <see cref="Codes.SharedVersion.Value"/>; a mismatch fails with UpdateRequired.
+        /// Issues the ID token of a new guest identity that no account owns yet.
         /// </summary>
-        UnaryResult<GuestAccountPayload> CreateGuestAsync(string nickname, string sharedVersion);
+        UnaryResult<GuestIdTokenResultPayload> IssueGuestIdTokenAsync();
 
         /// <summary>
-        /// Anonymous. Issues a new session for the account that owns the guest secret; also used to renew an expiring token.
-        /// sharedVersion is <see cref="Codes.SharedVersion.Value"/>; a mismatch fails with UpdateRequired.
+        /// Creates an account linked to the identity in the ID token, without starting a session.
+        /// Fails with InvalidIdToken, IdentityAlreadyLinked or InvalidNickname.
         /// </summary>
-        UnaryResult<LoginResultPayload> LoginGuestAsync(string guestSecret, string sharedVersion);
+        UnaryResult<RegisterResultPayload> RegisterAsync(
+            IdentityProvider provider,
+            string idToken,
+            string nickname,
+            string sharedVersion
+        );
 
         /// <summary>
-        /// Authenticated. Changes the caller's nickname; the server normalizes it before saving.
+        /// Starts a new session for the account linked to the identity in the ID token;
+        /// also the only way back in once the refresh token is lost. Fails with InvalidIdToken or AccountNotFound.
         /// </summary>
-        UnaryResult<CommandResultPayload> SetNicknameAsync(string nickname);
+        UnaryResult<SessionResultPayload> SignInAsync(
+            IdentityProvider provider,
+            string idToken,
+            string sharedVersion
+        );
+
+        /// <summary>
+        /// Rotates the refresh token. A replaced token presented again within 5 minutes, while its successor
+        /// is unused, returns that successor so a lost response can be retried; any other reuse revokes every token
+        /// of the same sign-in and fails with RefreshTokenReused. An unknown, expired or revoked token fails with
+        /// InvalidRefreshToken.
+        /// </summary>
+        UnaryResult<SessionResultPayload> RefreshSessionAsync(string refreshToken, string sharedVersion);
+
+        /// <summary>
+        /// Ends the session by revoking every token of the same sign-in.
+        /// Unknown or already revoked tokens also succeed, so retries are safe.
+        /// </summary>
+        UnaryResult<CommandResultPayload> RevokeSessionAsync(string refreshToken);
     }
 }
