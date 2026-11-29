@@ -4,10 +4,10 @@ using UnoChessShared.Protocol.Codes;
 namespace UnoChessShared.Protocol.Payloads.Account
 {
     /// <summary>
-    /// A login result carrying the new session on success, or the error code on failure.
+    /// An account registration result.
     /// </summary>
     [MessagePackObject]
-    public sealed class LoginResultPayload
+    public sealed class RegisterResultPayload
     {
         [Key(0)]
         public bool IsSuccess { get; set; }
@@ -20,6 +20,6 @@ namespace UnoChessShared.Protocol.Payloads.Account
         public ErrorCode ErrorCode { get; set; }
 
         [Key(3)]
-        public AuthSessionPayload Session { get; set; }
+        public string PlayerId { get; set; }
     }
 }

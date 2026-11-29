@@ -4,10 +4,10 @@ using UnoChessShared.Protocol.Codes;
 namespace UnoChessShared.Protocol.Payloads.Account
 {
     /// <summary>
-    /// A guest account creation result.
+    /// A session start or renewal result.
     /// </summary>
     [MessagePackObject]
-    public sealed class GuestAccountPayload
+    public sealed class SessionResultPayload
     {
         [Key(0)]
         public bool IsSuccess { get; set; }
@@ -19,17 +19,7 @@ namespace UnoChessShared.Protocol.Payloads.Account
         [Key(2)]
         public ErrorCode ErrorCode { get; set; }
 
-        /// <summary>
-        /// Server-generated random credential. Returned only here; the client stores it in secure storage
-        /// and sends it only to LoginGuestAsync. The server keeps only its hash.
-        /// </summary>
         [Key(3)]
-        public string GuestSecret { get; set; }
-
-        /// <summary>
-        /// The account's first session; set only on success.
-        /// </summary>
-        [Key(4)]
         public AuthSessionPayload Session { get; set; }
     }
 }
