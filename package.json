@@ -1,6 +1,6 @@
 {
   "name": "com.unochessshared",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "displayName": "UnoChessShared",
   "description": "UnoChess shared code: battle domain and the MagicOnion protocol contract",
   "unity": "6000.6"
