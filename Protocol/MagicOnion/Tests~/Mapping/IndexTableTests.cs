@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
 using UnoChessShared.BattleDomain.Enums;
+using UnoChessShared.ParkDomain.Enums;
 using UnoChessShared.Protocol.Mapping.IndexTables;
 using UnoChessShared.Protocol.Tests.Support;
 
@@ -64,6 +65,14 @@ namespace UnoChessShared.Protocol.Tests.Mapping
             yield return Case<TurnEndReason>(
                 TurnEndReasonIndexTable.ToWire,
                 TurnEndReasonIndexTable.ToDomain
+            );
+            yield return Case<ParkDiscreteActionKind>(
+                ParkDiscreteActionKindIndexTable.ToWire,
+                ParkDiscreteActionKindIndexTable.ToDomain
+            );
+            yield return Case<ParkMotionCommandKind>(
+                ParkMotionCommandKindIndexTable.ToWire,
+                ParkMotionCommandKindIndexTable.ToDomain
             );
         }
 
