@@ -7,18 +7,30 @@ using UnoChessShared.Protocol.Payloads.Park;
 namespace UnoChessShared.Protocol.Hubs.ParkHub
 {
     /// <summary>
-    /// A streaming hub for park position sync, friendly match invites and quick match,
+    /// A streaming hub for park motion sync, friendly match invites and quick match,
     /// identifying the caller by the connection's auth token.
     /// </summary>
     public interface IParkHub : IStreamingHub<IParkHub, IParkHubReceiver>
     {
         /// <summary>
-        /// Joins the park as the authenticated player, using the nickname and character stored on the server.
+        /// Joins the park as the authenticated player, with its stored nickname and character;
+        /// fails with ParkFull when the park is full. Calling it again after a reconnect resyncs the whole park.
         /// </summary>
-        /// <returns>Players already in the park</returns>
-        Task<ParkPlayerPayload[]> JoinAsync();
+        Task<ParkJoinResultPayload> JoinAsync();
         Task LeaveAsync();
-        Task MoveAsync(float x, float z);
+
+        /// <summary>
+        /// Sends the caller's motion command only when its motion changes.
+        /// When the server moves the command's time or rejects it, the caller receives its own confirmed motion
+        /// through <see cref="IParkHubReceiver.OnPlayerMotionChanged"/>.
+        /// </summary>
+        Task MotionAsync(ParkMotionCommandPayload command);
+
+        /// <summary>
+        /// The server time, for estimating the clock offset. Called periodically, it is also the heartbeat:
+        /// a connection whose call or reply stops arriving in time counts as gone.
+        /// </summary>
+        Task<ClockSyncPayload> SyncClockAsync(long clientSentAt);
         Task<CommandResultPayload> QuickMatchAsync();
         Task CancelQuickMatchAsync();
 
@@ -33,13 +45,13 @@ namespace UnoChessShared.Protocol.Hubs.ParkHub
         Task<CommandResultPayload> RespondInviteAsync(string fromPlayerId, bool accept);
 
         /// <summary>
-        /// The caller's in-progress match, or null if none.
-        /// For recovering a missed <see cref="IParkHubReceiver.OnMatchFound"/> push (e.g. while in the background); call right after reconnecting.
+        /// The caller's in-progress match, or null if none,
+        /// for recovering a missed <see cref="IParkHubReceiver.OnMatchFound"/> after a reconnect.
         /// </summary>
         Task<MatchInfoPayload> GetActiveMatchAsync();
 
         /// <summary>
-        /// Changes the caller's avatar character. Saved on the server so it persists across sessions, and broadcast to other players in the park.
+        /// Changes the caller's avatar character, kept across sessions.
         /// </summary>
         Task<CommandResultPayload> SetCharacterAsync(string characterId);
     }
