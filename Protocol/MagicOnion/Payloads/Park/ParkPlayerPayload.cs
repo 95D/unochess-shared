@@ -15,12 +15,9 @@ namespace UnoChessShared.Protocol.Payloads.Park
         public string Nickname { get; set; }
 
         [Key(2)]
-        public float X { get; set; }
+        public string CharacterId { get; set; }
 
         [Key(3)]
-        public float Z { get; set; }
-
-        [Key(4)]
-        public string CharacterId { get; set; }
+        public ParkMotionStatePayload Motion { get; set; }
     }
 }
