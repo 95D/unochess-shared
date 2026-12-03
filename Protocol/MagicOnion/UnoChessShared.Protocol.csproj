@@ -11,6 +11,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\BattleDomain\UnoChessShared.BattleDomain.csproj" />
+    <ProjectReference Include="..\..\ParkDomain\UnoChessShared.ParkDomain.csproj" />
   </ItemGroup>
 
   <ItemGroup>

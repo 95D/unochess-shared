@@ -2,7 +2,8 @@
     "name": "UnoChessShared.Protocol",
     "rootNamespace": "UnoChessShared.Protocol",
     "references": [
-        "UnoChessShared.BattleDomain"
+        "UnoChessShared.BattleDomain",
+        "UnoChessShared.ParkDomain"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
