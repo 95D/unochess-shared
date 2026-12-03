@@ -8,6 +8,6 @@ namespace UnoChessShared.Protocol.Codes
         /// <summary>
         /// Must equal "version" in the root package.json; bump both together.
         /// </summary>
-        public const string Value = "1.1.0";
+        public const string Value = "1.2.0";
     }
 }
