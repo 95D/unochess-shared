@@ -42,7 +42,10 @@ namespace UnoChessShared.Protocol.Services
         /// of the same sign-in and fails with RefreshTokenReused. An unknown, expired or revoked token fails with
         /// InvalidRefreshToken.
         /// </summary>
-        UnaryResult<SessionResultPayload> RefreshSessionAsync(string refreshToken, string sharedVersion);
+        UnaryResult<SessionResultPayload> RefreshSessionAsync(
+            string refreshToken,
+            string sharedVersion
+        );
 
         /// <summary>
         /// Ends the session by revoking every token of the same sign-in.

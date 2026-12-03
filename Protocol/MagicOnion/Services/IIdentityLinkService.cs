@@ -13,6 +13,9 @@ namespace UnoChessShared.Protocol.Services
         /// Links the identity in the ID token to the caller's account as another way to sign in.
         /// Fails with InvalidIdToken or IdentityAlreadyLinked.
         /// </summary>
-        UnaryResult<CommandResultPayload> LinkIdentityAsync(IdentityProvider provider, string idToken);
+        UnaryResult<CommandResultPayload> LinkIdentityAsync(
+            IdentityProvider provider,
+            string idToken
+        );
     }
 }
