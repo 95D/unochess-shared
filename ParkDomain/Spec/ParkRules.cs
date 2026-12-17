@@ -43,6 +43,11 @@ namespace UnoChessShared.ParkDomain.Spec
         public static readonly TimeSpan MaxCommandDelay = TimeSpan.FromMilliseconds(200);
 
         /// <summary>
+        /// How long a friendly match invite waits for its answer.
+        /// </summary>
+        public static readonly TimeSpan InviteLifetime = TimeSpan.FromSeconds(60);
+
+        /// <summary>
         /// How long a departed player's state is kept for its return;
         /// longer than the quota takes to refill, so leaving and returning never refills it early.
         /// </summary>
