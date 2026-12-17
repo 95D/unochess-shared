@@ -30,6 +30,7 @@ namespace UnoChessShared.Protocol.Codes
         InvalidCharacter = 3004,
         InvalidCustomRules = 3005,
         ParkFull = 3006,
+        PlayerInMatch = 3007,
 
         // 4000 ~ 4999: Match
         MatchNotFound = 4000,
