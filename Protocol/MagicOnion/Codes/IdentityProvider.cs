@@ -13,6 +13,15 @@ namespace UnoChessShared.Protocol.Codes
         /// </summary>
         Guest = 1,
 
+        /// <summary>
+        /// Google ID tokens. The server no longer accepts them; Google sign-in goes through <see cref="Federated"/>.
+        /// </summary>
         Google = 2,
+
+        /// <summary>
+        /// ID tokens this server signs after a browser sign-in with an external provider (Google, LINE, ...).
+        /// One value covers every such provider, so adding one changes only the server.
+        /// </summary>
+        Federated = 3,
     }
 }
