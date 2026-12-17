@@ -10,6 +10,9 @@ namespace UnoChessShared.Protocol.Hubs.BattleHub
         /// <summary>
         /// Receives the events the server judged; the events of one command arrive as one batch.
         /// </summary>
-        void OnBattleEvents(GameEventPayload[] events);
+        /// <param name="decisionEndsAt">
+        /// Server UTC ticks when the decision pending after these events times out, 0 if none is pending.
+        /// </param>
+        void OnBattleEvents(GameEventPayload[] events, long decisionEndsAt);
     }
 }
