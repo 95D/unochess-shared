@@ -31,5 +31,17 @@ namespace UnoChessShared.Protocol.Payloads.Battle
         /// </summary>
         [Key(4)]
         public GameEventPayload[] Events { get; set; }
+
+        /// <summary>
+        /// Server UTC ticks when the decision pending after <see cref="Events"/> times out, 0 if none is pending.
+        /// </summary>
+        [Key(5)]
+        public long DecisionEndsAt { get; set; }
+
+        /// <summary>
+        /// Server UTC ticks when the join was handled, for estimating the server clock.
+        /// </summary>
+        [Key(6)]
+        public long ServerNow { get; set; }
     }
 }
