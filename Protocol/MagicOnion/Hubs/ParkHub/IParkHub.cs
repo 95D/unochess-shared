@@ -45,6 +45,11 @@ namespace UnoChessShared.Protocol.Hubs.ParkHub
         Task<CommandResultPayload> RespondInviteAsync(string fromPlayerId, bool accept);
 
         /// <summary>
+        /// Takes back the caller's invite to a player; does nothing if there is none.
+        /// </summary>
+        Task CancelInviteAsync(string targetPlayerId);
+
+        /// <summary>
         /// The caller's in-progress match, or null if none,
         /// for recovering a missed <see cref="IParkHubReceiver.OnMatchFound"/> after a reconnect.
         /// </summary>

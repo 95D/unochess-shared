@@ -33,6 +33,11 @@ namespace UnoChessShared.Protocol.Hubs.ParkHub
         void OnInviteDeclined(string byPlayerId);
 
         /// <summary>
+        /// An invite to the caller that can no longer be answered: its sender took it back or left the park.
+        /// </summary>
+        void OnInviteCanceled(string fromPlayerId);
+
+        /// <summary>
         /// A match the caller takes part in, joined with <see cref="BattleHub.IBattleHub.JoinAsync"/>.
         /// </summary>
         void OnMatchFound(MatchInfoPayload match);
